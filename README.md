@@ -1,19 +1,22 @@
 # lottery.aleo
 
-## Run Guide
+**A private on-chain lottery on [Aleo](https://aleo.org), written in Leo.**
 
-To run this program, run:
-```bash
-leo run play
+A weekend experiment with zero-knowledge smart contracts from December 2023, based on the official Leo lottery example.
 
-or 
+## How it works
 
-./run.sh
-```
+- `play()` issues the caller a **private `Ticket` record**: only its owner can see it
+- The on-chain `finalize` step draws the outcome with Aleo's built-in randomness (`ChaCha::rand_bool`)
+- At most **5 winners**, and the lottery closes at **block 1000**
 
-## Execute Guide
+The whole program is in [src/main.leo](src/main.leo).
 
-To execute this program, run:
-```bash
-leo execute play
+## Run
+
+Requires [Leo](https://developer.aleo.org/leo/):
+
+```sh
+leo run play       # run locally
+leo execute play   # execute and produce a proof
 ```
